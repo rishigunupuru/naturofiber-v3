@@ -1425,6 +1425,9 @@ dialog img {
   font-size: 18px;
   color: var(--ink);
 }
+h1 + .btn {
+  margin-top: 28px;
+}
 button:disabled {
   opacity: 0.6;
   cursor: default;
