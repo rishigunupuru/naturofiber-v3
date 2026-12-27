@@ -1,21 +1,20 @@
-# NaturoFiber V3 design review
+# NaturoFiber website, V3
 
-This repository is a preview. It leaves the production domain and the existing V2 deployment separate. No build or third-party service is needed. Serve this folder with a static web server or open index.html locally. For example, run `python -m http.server 3000` and visit http://localhost:3000/.
+Six static pages: Home, Technology, Products, Facilities, About and Contact. No build step. To preview, run `python -m http.server 3000` in this folder and open http://localhost:3000/.
 
-## Review routes
+`archive/` holds the two alternative homepages and the design chooser. `.vercelignore` keeps that folder out of a Vercel deployment.
 
-- index.html — default product-led home. Use the two arrows or swipe on the image to change studies.
-- concepts.html — index of the three homepage options for internal review.
-- layers.html — materials-led introduction with a working laminate model.
-- field.html — editorial introduction featuring the laboratory.
-- technology.html, products.html, facilities.html, about.html and contact.html are shared by all three.
+## Before replacing www.naturofiber.com
 
-Home links return to the default product-led page. Each product has a deep link, for example products.html#plates. Contact accepts the selected product, topic or industry in the URL. No enquiry data is posted to a server. Visitors send their own email using the draft or copy feature.
+1. Founders approve this exact version, including the photographs, captions and technical wording.
+2. Paste the Web3Forms key into `WEB3FORMS_KEY` in `js/main.js` and send one test enquiry. Until then the form opens the visitor's email app.
+3. Confirm which Vercel project, repository and branch serve the company domain.
 
-## Before publication
+## Notes
 
-1. Review the reconstructed vector logo and favicon against the original approved artwork. Replace with exports from the original master where available.
-2. Five product images are generated concept illustrations. The original preview provided the lab, grid and founder images. Confirm reuse rights, captions and scientific wording before release. Product readiness, qualification, availability and environmental performance require founder confirmation.
-3. Choose one homepage. Exclude the two alternate homepages and concepts.html from the production build. Restore production-specific metadata, absolute social image URLs, sitemap, indexing and canonical links after approval. The page-level noindex and robots.txt here are intentional.
-4. If direct delivery is enabled later, verify consent, routing and inbox delivery before changing the button wording. Current contact handling uses mailto and the browser clipboard.
-5. Keep the font licenses in assets/fonts with the files. Layout and interactions live in css/site.css and js/main.js. Header and footer markup is repeated in the static HTML pages.
+- `assets/logo.svg` is built from the shapes in the approved logo PDF. `assets/favicon.svg` is a square crop of the same artwork.
+- Five product images are generated concept renders. Keep their labels, and replace them when real photographs exist.
+- The figures under "Why natural fibre?" link to their published sources. Do not add figures without one.
+- Pages are indexable on the company domain. `js/main.js` adds a noindex tag on github.io previews.
+- Header and footer markup is repeated in every page.
+- Keep the font licences in `assets/fonts`.

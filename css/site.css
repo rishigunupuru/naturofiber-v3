@@ -155,7 +155,6 @@ figcaption,
   background: #ebd8b0;
 }
 [hidden],
-.mobileOnly,
 #menu {
   display: none !important;
 }
@@ -1388,4 +1387,63 @@ form .actions {
 .zoom img,
 dialog img {
   height: auto;
+}
+
+/* Why natural fibre */
+.why .figure {
+  font:
+    530 clamp(34px, 3vw, 50px)/1.1 Archivo,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+.why .figure small {
+  font-size: 0.45em;
+  letter-spacing: 0;
+}
+.why h3 {
+  margin-top: 16px;
+}
+.why h3 + p {
+  margin-top: 8px;
+}
+.why .source {
+  font-size: 13px;
+}
+.why .source a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.why .note {
+  margin-top: 32px;
+  max-width: 90ch;
+}
+.why .routes {
+  margin-top: 26px;
+  max-width: 68ch;
+  font-size: 18px;
+  color: var(--ink);
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+/* Without scripts the menu button cannot open, so show the links. */
+@media (scripting: none) and (max-width: 920px) {
+  #menu {
+    display: none !important;
+  }
+  .head {
+    height: auto;
+    flex-wrap: wrap;
+    padding-block: 14px;
+  }
+  .head nav {
+    display: block;
+    position: static;
+    width: 100%;
+    padding: 10px 0 0;
+    box-shadow: none;
+  }
 }

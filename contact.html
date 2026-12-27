@@ -8,14 +8,20 @@
       name="description"
       content="Contact NaturoFiber in Pilani about research, engineering partnerships and product development."
     />
-    <meta name="robots" content="noindex,nofollow" />
+    <link rel="canonical" href="https://www.naturofiber.com/contact.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.naturofiber.com/contact.html" />
     <meta property="og:title" content="Contact | NaturoFiber" />
     <meta
       property="og:description"
       content="Contact NaturoFiber in Pilani about research, engineering partnerships and product development."
     />
-    <meta property="og:image" content="assets/img/rebar.webp" />
+    <meta property="og:image" content="https://www.naturofiber.com/assets/img/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
     <link
       rel="preload"
       href="assets/fonts/archivo-latin-wght-normal.woff2"
@@ -31,12 +37,12 @@
     <header>
       <div class="wrap head">
         <a class="logo" href="index.html" aria-label="NaturoFiber home"
-          ><img src="assets/logo.svg" width="202" height="34" alt="NaturoFiber"
+          ><img src="assets/logo.svg" width="202" height="32" alt="NaturoFiber"
         /></a>
         <nav aria-label="Main" id="nav">
           <a href="index.html">Home</a><a href="technology.html">Technology</a
           ><a href="products.html">Products</a><a href="facilities.html">Facilities</a
-          ><a href="about.html">About</a><a class="mobileOnly" href="contact.html">Contact</a>
+          ><a href="about.html">About</a><a href="contact.html" aria-current="page">Contact</a>
         </nav>
         <a href="contact.html" class="btn"
           >Get in touch<svg class="icon out" viewBox="0 0 24 24" aria-hidden="true">
@@ -70,7 +76,12 @@
               <path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
-        <form id="enquiry">
+        <form
+          id="enquiry"
+          action="mailto:naturofiberbits@gmail.com"
+          method="post"
+          enctype="text/plain"
+        >
           <h2>Project enquiry</h2>
           <label
             >I'm interested in<select name="topic">
@@ -100,16 +111,20 @@
               pattern=".*\S.*"
               maxlength="90" /></label
           ><label
+            >Your email<input name="email" type="email" autocomplete="email" required maxlength="254" /></label
+          ><label
             >Organisation (optional)<input name="org" autocomplete="organization" maxlength="100"
           /></label>
           <label>Message<textarea name="message" required rows="4" maxlength="1100"></textarea></label>
-          <p class="note">
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" hidden />
+          <p class="note" id="how">
             This prepares a draft in your email app. Review it and press send there, or copy the text into
             your own email.
           </p>
           <div class="actions">
             <button class="btn" type="submit">
-              Open email app<svg class="icon out" viewBox="0 0 24 24" aria-hidden="true">
+              <span id="send">Open email app</span
+              ><svg class="icon out" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M5 19 19 5M6 5h13v13" />
               </svg></button
             ><button type="submit" class="link" value="copy">Copy draft</button>
@@ -123,14 +138,14 @@
         <div class="footmain">
           <div>
             <a class="logo" href="index.html" aria-label="NaturoFiber home"
-              ><img src="assets/logo.svg" width="202" height="34" alt="NaturoFiber"
+              ><img src="assets/logo.svg" width="202" height="32" alt="NaturoFiber"
             /></a>
             <p>NaturoFiber Private Limited<br />Pilani, Rajasthan, India</p>
           </div>
           <nav aria-label="Footer">
             <a href="index.html">Home</a><a href="technology.html">Technology</a
             ><a href="products.html">Products</a><a href="facilities.html">Facilities</a
-            ><a href="about.html">About</a><a href="contact.html">Contact</a>
+            ><a href="about.html">About</a><a href="contact.html" aria-current="page">Contact</a>
           </nav>
           <a href="mailto:naturofiberbits@gmail.com">naturofiberbits@gmail.com</a>
         </div>
