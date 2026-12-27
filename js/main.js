@@ -1,6 +1,13 @@
 "use strict";
 const $ = (selector) => document.querySelector(selector);
 const params = new URLSearchParams(location.search);
+// Keep the GitHub Pages preview out of search results. The company domain is indexed.
+if (location.hostname.endsWith(".github.io") && !$('meta[name="robots"]')) {
+  const robots = document.createElement("meta");
+  robots.name = "robots";
+  robots.content = "noindex,nofollow";
+  document.head.append(robots);
+}
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 
 // Navigation disclosure, with keyboard focus returned to the trigger on Escape.
@@ -142,10 +149,20 @@ if (dialog) {
       }),
   );
 }
+// Paste the Web3Forms access key here to send enquiries straight to the company inbox.
+// While it is empty, the form opens the visitor's own email app instead.
+const WEB3FORMS_KEY = "";
+
 const form = $("#enquiry");
 if (form) {
   const fields = form.elements,
-    statusText = $("#status");
+    statusText = $("#status"),
+    sendLabel = $("#send"),
+    sendButton = sendLabel.closest("button");
+  if (WEB3FORMS_KEY) {
+    sendLabel.textContent = "Send enquiry";
+    $("#how").textContent = "Your details are sent to NaturoFiber by email, through the Web3Forms service.";
+  }
   for (const key of ["product", "topic"]) {
     const value = params.get(key);
     if (value && [...fields[key].options].some((o) => o.value === value)) fields[key].value = value;
@@ -173,6 +190,7 @@ if (form) {
   });
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (fields.botcheck.checked) return;
     if (!fields.message.value.trim()) {
       fields.message.setCustomValidity("Enter a message.");
       fields.message.reportValidity();
@@ -191,6 +209,7 @@ if (form) {
       "",
       fields.person.value.trim(),
       fields.org.value.trim(),
+      fields.email.value.trim(),
     ]
       .join("\n")
       .trim();
@@ -208,6 +227,32 @@ if (form) {
         statusText.append(fallback);
         fallback.select();
       }
+    } else if (WEB3FORMS_KEY) {
+      sendButton.disabled = true;
+      statusText.textContent = "Sending…";
+      try {
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            subject,
+            from_name: "NaturoFiber website",
+            name: fields.person.value.trim(),
+            email: fields.email.value.trim(),
+            organisation: fields.org.value.trim(),
+            message: fields.message.value.trim(),
+          }),
+        });
+        const reply = await response.json();
+        if (!response.ok || !reply.success) throw new Error("Not sent");
+        form.reset();
+        syncForm();
+        statusText.textContent = "Enquiry sent. Thank you.";
+      } catch {
+        statusText.textContent = "The enquiry could not be sent. Please email " + email + " instead.";
+      }
+      sendButton.disabled = false;
     } else {
       statusText.textContent = "Send the draft in your email app. If it did not open, use Copy draft.";
       location.href =
